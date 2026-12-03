@@ -1,0 +1,52 @@
+name: Submit a Project / 推荐收录项目
+description: Suggest an open-source project, model, or protocol to add to open-power.
+title: "[Add]: "
+labels: ["enhancement", "submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a project! Please read [CONTRIBUTING.md](../../blob/main/CONTRIBUTING.md) before submitting.
+  - type: input
+    id: project_name
+    attributes:
+      label: Project Name / 项目名称
+      placeholder: e.g., vLLM
+    validations:
+      required: true
+  - type: input
+    id: project_url
+    attributes:
+      label: Official URL / 项目官方地址
+      description: GitHub repository, Hugging Face model page, or official homepage.
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Target Category / 建议分类
+      options:
+        - AI > AI Models (LLM / Multimodal / Image / Video)
+        - AI > AI Protocols and Standards
+        - AI > AI Workflows
+        - AI > AI Tools (Image / Audio / TTS / Coding Agents / OCR)
+        - Infrastructure (Access / Network / Storage & Cache / Container / Toolkits)
+        - Language Capabilities (Cross-Language / Python / Golang / Java)
+        - Other (specify in summary)
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License & Upstream License URL / 许可证及原文链接
+      placeholder: e.g., Apache 2.0 (https://github.com/owner/repo/blob/main/LICENSE)
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Neutral Technical Summary / 客观技术简介（中英均可）
+      description: Briefly describe key technical capabilities and why this project stands out for technology selection.
+    validations:
+      required: true
