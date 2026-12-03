@@ -1,0 +1,30 @@
+name: Update or Prune Entry / 勘误或过时项目反馈
+description: Report a broken link, license change, inaccurate summary, or an unmaintained/superseded project.
+title: "[Update]: "
+labels: ["maintenance"]
+body:
+  - type: input
+    id: entry_name
+    attributes:
+      label: Affected Entry / 涉及条目
+      placeholder: e.g., project-name
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue Type / 问题类型
+      options:
+        - Inaccurate technical summary / 描述不准确
+        - License changed or incorrect / 许可证变更或有误
+        - Broken link / 链接失效
+        - Unmaintained or superseded (suggest pruning) / 长期停更或已有更优替代
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details & Evidence / 详细说明与依据
+      description: Please include links to upstream docs, release notes, or license files.
+    validations:
+      required: true
