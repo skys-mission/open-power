@@ -26,9 +26,9 @@
 
 **open-power** 是一份面向工程师与研究者的开源技术选型清单（Awesome List），便于快速调研、对比与选型：
 
-- **AI 与开源大模型**：开源大语言模型与多模态模型（DeepSeek、Qwen、GLM、Kimi、Gemma）、文生图/文生视频模型、**AI 协议与标准（MCP、A2A、ACP、Agent Skills）**、工作流（ComfyUI）、音频/语音合成/OCR 工具及 **AI 编码代理**。
+- **AI 与开源大模型**：开源大语言模型与多模态模型（DeepSeek、Qwen、GLM、Kimi）、文生图/文生视频模型、**AI 协议与标准（MCP、A2A、ACP、Agent Skills）**、工作流（ComfyUI）、音频/语音合成/OCR 工具及 **AI 编码代理**。
 - **大模型训练与推理框架**：高吞吐 LLM 推理与微调工具（**vLLM、SGLang、LMDeploy、Unsloth、Diffusers**）与深度学习框架（PyTorch、TensorFlow、JAX）。
-- **云原生基础设施与语言生态**：分布式数据库、向量数据库、OLAP 与缓存（TiDB、OceanBase、Qdrant、Milvus、ClickHouse、Valkey）、Kubernetes / containerd / BuildKit、权限认证（Casbin / Casdoor）、FFmpeg 及 **Python / Go** 工程生态。
+- **云原生基础设施与语言生态**：关系型、分布式 SQL、向量、OLAP 与缓存数据库（PostgreSQL、TiDB、OceanBase、Qdrant、Milvus、ClickHouse、Valkey）、Kubernetes / containerd / BuildKit、权限认证（Casbin / Casdoor）、FFmpeg 及 **Python / Go** 工程生态。
 
 > **收录原则**：所有项目筛选与收录均为 **100% 人工完成**，并**定期评审与淘汰过时项目**（详见 [CHANGELOG.md](CHANGELOG.md)），确保清单精简、准确且具时效性。本项目仅使用 AI 工具辅助文档编辑。
 
@@ -43,7 +43,6 @@
   - [AI协议与标准](#ai协议与标准)
   - [AI工作流](#ai工作流)
   - [AI工具](#ai工具)
-    - [图像生成工具](#图像生成工具)
     - [音频处理](#音频处理)
       - [音频分离与降噪](#音频分离与降噪)
       - [音色转换](#音色转换)
@@ -95,11 +94,10 @@
 
 | 项目 | 多模态 | 项目简要 | 协议情况 |
 | ---- | ------ | -------- | -------- |
-| [**DeepSeek**](https://github.com/deepseek-ai) | 多模态版本处于试验阶段 | DeepSeek 是开源大模型系列，覆盖推理与多模态等方向。 | 按具体模型而定 |
+| [**DeepSeek**](https://github.com/deepseek-ai) | 有多模态版本 | DeepSeek 是开放权重模型系列，覆盖推理、代码与智能体能力（如 DeepSeek-V4-Pro）以及原生多模态视觉理解（DeepSeek-V4.1-Flash），并提供视觉语言、统一多模态与 OCR 等专用模型（DeepSeek-VL2、Janus、DeepSeek-OCR）。 | 按具体模型而定 |
 | [**QwenLM**](https://github.com/QwenLM) | 有多模态版本 | Qwen 是阿里开源的大模型系列，覆盖文本、图像理解、音频、数学与代码等多类能力。 | 按具体模型而定 |
 | [**GLM**](https://huggingface.co/zai-org) | 有多模态版本 | GLM 是 zai-org 推出的开源大模型系列，覆盖通用、多模态与智能体相关能力。 | 按具体模型而定 |
 | [**KIMI**](https://github.com/MoonshotAI) | 有多模态版本 | Kimi 是 Moonshot AI 推出的开源模型系列，覆盖通用与推理能力方向。 | 按具体模型而定 |
-| [**Gemma**](https://github.com/google-deepmind/gemma) | 有多模态版本 | Gemma 是 Google DeepMind 推出的开放权重大语言模型系列，基于 Gemini 研究和技术，提供用于推理与微调的 JAX 库。 | [Apache 2.0](#Protocol-document-link) |
 
 #### 生成式AI模型
 
@@ -107,9 +105,8 @@
 
 | 项目 | 项目简要 | 使用许可证 |
 | ---- | -------- | ---------- |
-| [**stable-diffusion v1-5**](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5) | stable diffusion v1-5 是经典图像生成基座，具备成熟的 WebUI / ComfyUI / LoRA / ControlNet 生态支持。 | [CreativeML Open RAIL-M](#Protocol-document-link) |
-| [**stable-diffusion-xl-base-1.0**](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) | stable-diffusion-xl-base-1.0 是经典高清图像生成基座，在画质、分辨率与社区支持之间保持较好平衡。 | [CreativeML Open RAIL++-M](#Protocol-document-link) |
 | [**Qwen-Image-2.1**](https://huggingface.co/Qwen/Qwen-Image-2.1) | 阿里推出的文生图与图像编辑统一模型，视觉生成部分为 7B 参数、32 层单流 DiT 架构，支持文字渲染、原生 RGBA 透明背景生成与最多 10 张参考图的编辑，最高输出 2752×1536 分辨率。 | [Qwen Research License](#Protocol-document-link) |
+| [**MOSS-Image**](https://github.com/OpenMOSS/MOSS-Image) | OpenMOSS 开源的文生图模型系列（含 Base 与 SFT 版本），采用 5B 参数单流 DiT 主干与冻结的 Qwen3.5-9B 文本编码器（基于 FLUX.2 潜空间），支持中英文长文本密集渲染、最长 4K tokens 提示词与结构化 JSON/边界框布局控制。 | [Apache 2.0](#Protocol-document-link) |
 
 ##### 视频生成
 
@@ -134,19 +131,13 @@
 
 ### AI工具
 
-#### 图像生成工具
-
-| 项目 | 主要功能 | 项目简要 | 使用许可证 |
-| ---- | -------- | -------- | ---------- |
-| [**stable-diffusion-webui**](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | 图像生成 | Stable Diffusion WebUI 是成熟的图像生成 Web 界面项目，插件生态丰富，并支持扩展到视频等相关工作流。 | [AGPL 3.0](#Protocol-document-link) |
-
 #### 音频处理
 
 ##### 音频分离与降噪
 
 | 项目 | 主要功能 | 项目简要 | 使用许可证 |
 | ---- | -------- | -------- | ---------- |
-| [**MSST-WebUI**](https://github.com/SUC-DriverOld/MSST-WebUI) | 音频分离/降噪 | 音频处理整合项目，覆盖分离、降噪等常见能力。 | [AGPL 3.0](#Protocol-document-link) |
+| [**UVR6**](https://github.com/Anjok07/ultimatevocalremovergui) | 音频分离/降噪 | Ultimate Vocal Remover 6（UVR6）是开源音频分离 GUI/CLI 应用（UVR5 完全重写；目前支持 Windows 与 macOS，Linux 版待发布），支持 BS-Roformer、Mel-Band Roformer、SCNet、Bandit、DeFormer、SpatialFormer、Apollo 以及 MDX-Net、VR、Demucs 等模型，内置模型下载中心、分轨预览与混音窗口、14 项音频工具（含变速、变调、Matchering、AutoMashup、Apollo Restore、Denoise Recording 等）及命令行批处理。（MIT 仅覆盖 UVR 软件本体，第三方模型权重遵循各自协议。） | [MIT](#Protocol-document-link) |
 
 ##### 音色转换
 
@@ -158,7 +149,8 @@
 
 | 项目 | 主要功能 | 项目简要 | 使用许可证 |
 | ---- | -------- | -------- | ---------- |
-| [**Qwen3-TTS-12Hz-1.7B-Base**](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | 文字转语音 | 阿里开源的文字转语音模型，基于 Qwen3-TTS-Tokenizer-12Hz 离散多码本语言模型与轻量非 DiT 架构，支持 3 秒参考音频零样本音色克隆、流式生成（首包延迟低至 97ms）与中、英、日、韩、德、法、俄、葡、西、意十种语言。 | [Apache 2.0](#Protocol-document-link) |
+| [**Fish Audio Drama 3**](https://huggingface.co/fishaudio/drama-3) | 文字转语音 | Fish Audio 开源权重的 MoE 文字转语音模型（总参约 35B / 激活约 3B，FP8 MoE 专家与其余 bf16 权重），采用 10 码本因果 MTP 音频解码器，支持基于参考音频与转写文本的零样本音色克隆（单音色可传多段参考）、最多 16 角色对话及行内表演指令（如 `[sighs]`、`[laughs]`）。（年营收低于 50 万美元可免费商用；面向第三方的自助托管 API/服务不论营收均需另行授权。） | [Fish Audio Community License v1.0](#Protocol-document-link) |
+| [**Ming-3.0-tts**](https://github.com/inclusionAI/Ming-3.0-tts) | 文字转语音 | inclusionAI 开源的文字转语音模型系列，提供 0.5B 稠密版（基于 Qwen2.5-0.5B）与 tiny MoE 版（基于 Ling V3，总参 7.9B / 激活约 1.3B），支持零样本音色克隆、自然语言 Voice Design、14 种行内副语言标签、情绪/语速/音高/音量显式控制，覆盖中、英、德、西、法、韩、日七种语言以及四川话与粤语方言（tiny 版另支持多说话人对话）。 | [MIT](#Protocol-document-link) |
 
 #### 编码代理
 
@@ -192,6 +184,7 @@
 
 | 项目 | 类型 | 项目简要 | 使用许可证 |
 | ---- | ---- | -------- | ---------- |
+| [**postgresql**](https://github.com/postgres/postgres) | SQL-DB | 以 C 语言实现的开源对象关系型数据库管理系统，遵循 SQL 标准，支持基于 MVCC 的 ACID 事务、丰富的索引与数据类型（含 JSONB）、流复制与逻辑复制，以及成熟的扩展生态。 | [PostgreSQL License](#Protocol-document-link) |
 | [**tidb**](https://github.com/pingcap/tidb) | New-SQL-DB | TiDB 是金融级分布式数据库，兼容 MySQL API，同时支持 OLAP 与 OLTP。 | [Apache 2.0](#Protocol-document-link) |
 | [**oceanbase**](https://github.com/oceanbase/oceanbase) | New-SQL-DB | OceanBase Database 是一个分布式关系型数据库。完全由蚂蚁集团自主研发。OceanBase 基于 Paxos 协议以及分布式架构，实现了高可用和线性扩展。 | [Mulan PubL v2](#Protocol-document-link) |
 | [**qdrant**](https://github.com/qdrant/qdrant) | Vector-DB | Qdrant 是一个 Rust 编写的向量数据库，具备分布式生产能力。 | [Apache 2.0](#Protocol-document-link) |
@@ -351,14 +344,13 @@
 | 许可证 | 原文链接 |
 | ------ | -------- |
 | MIT | https://opensource.org/license/mit |
-| AGPL 3.0 | https://www.gnu.org/licenses/agpl-3.0.txt |
 | GPL 3.0 | https://www.gnu.org/licenses/gpl-3.0.txt |
 | Apache 2.0 | https://www.apache.org/licenses/LICENSE-2.0.txt |
 | BSD 3 | https://opensource.org/license/bsd-3-clause |
-| CreativeML Open RAIL-M | https://github.com/CompVis/stable-diffusion/blob/main/LICENSE |
-| CreativeML Open RAIL++-M | https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md |
+| PostgreSQL License | https://www.postgresql.org/about/licence/ |
 | OFL1.1 2007 | https://openfontlicense.org/documents/OFL.txt |
 | Mulan PubL v2 | https://license.coscl.org.cn/MulanPubL-2.0 |
 | Qwen Research License | https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE |
 | MiniMax H3 Community License | https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE |
+| Fish Audio Community License v1.0 | https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE |
 | LGPL 2.1+ / GPL 2.0+ | https://github.com/FFmpeg/FFmpeg/blob/master/LICENSE.md |

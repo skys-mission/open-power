@@ -26,9 +26,9 @@
 
 **open-power** is a curated open-source technology selection index built for engineers and researchers comparing production-ready projects across:
 
-- **AI & LLMs**: Open-weights large language models and multimodal models (DeepSeek, Qwen, GLM, Kimi, Gemma), generative image/video models, **AI protocols and standards (MCP, A2A, ACP, Agent Skills)**, workflows (ComfyUI), audio/TTS/OCR tools, and **AI coding agents**.
+- **AI & LLMs**: Open-weights large language models and multimodal models (DeepSeek, Qwen, GLM, Kimi), generative image/video models, **AI protocols and standards (MCP, A2A, ACP, Agent Skills)**, workflows (ComfyUI), audio/TTS/OCR tools, and **AI coding agents**.
 - **LLM Inference & ML Tooling**: High-throughput serving and training engines (**vLLM, SGLang, LMDeploy, Unsloth, Diffusers**), PyTorch, TensorFlow, and JAX.
-- **Cloud-Native Infrastructure & Languages**: Distributed SQL, vector, OLAP, and KV databases (TiDB, OceanBase, Qdrant, Milvus, ClickHouse, Valkey), Kubernetes/containerd/BuildKit, access control (Casbin/Casdoor), FFmpeg, and **Python / Go** service ecosystems.
+- **Cloud-Native Infrastructure & Languages**: Relational, distributed SQL, vector, OLAP, and KV databases (PostgreSQL, TiDB, OceanBase, Qdrant, Milvus, ClickHouse, Valkey), Kubernetes/containerd/BuildKit, access control (Casbin/Casdoor), FFmpeg, and **Python / Go** service ecosystems.
 
 > **Why this list?** Every entry is **100% manually vetted** and **actively pruned** — outdated or superseded tools are regularly rotated out (see [CHANGELOG.md](CHANGELOG.md)) so the index stays concise and current. AI tools are used solely to assist with documentation editing.
 
@@ -43,7 +43,6 @@
   - [AI Protocols and Standards](#ai-protocols-and-standards)
   - [AI Workflows](#ai-workflows)
   - [AI Tools](#ai-tools)
-    - [Image Generation Tools](#image-generation-tools)
     - [Audio Processing](#audio-processing)
       - [Audio Separation and Noise Reduction](#audio-separation-and-noise-reduction)
       - [Voice Conversion](#voice-conversion)
@@ -95,11 +94,10 @@ Multimodal models are usually extended from large language models.
 
 | Project | Multimodal | Summary | License |
 | ------- | ---------- | ------- | ------- |
-| [**DeepSeek**](https://github.com/deepseek-ai) | Experimental multimodal lines | DeepSeek is an open-source model family covering reasoning and multimodal directions. | Depends on the model |
+| [**DeepSeek**](https://github.com/deepseek-ai) | Multimodal versions available | DeepSeek is an open-weights model family covering reasoning, coding, and agentic workflows (e.g., DeepSeek-V4-Pro) as well as native multimodal vision understanding (DeepSeek-V4.1-Flash), alongside dedicated vision-language, unified multimodal, and OCR models (DeepSeek-VL2, Janus, DeepSeek-OCR). | Depends on the model |
 | [**QwenLM**](https://github.com/QwenLM) | Multimodal versions available | Qwen is Alibaba's open-source model family, covering text, image understanding, audio, math, and code. | Depends on the model |
 | [**GLM**](https://huggingface.co/zai-org) | Multimodal versions available | GLM is an open-source model family from zai-org, covering general-purpose, multimodal, and agent use. | Depends on the model |
 | [**KIMI**](https://github.com/MoonshotAI) | Multimodal versions available | Kimi is an open-source model family from Moonshot AI, covering general and reasoning-oriented models. | Depends on the model |
-| [**Gemma**](https://github.com/google-deepmind/gemma) | Multimodal versions available | Gemma is an open-weights large language model family by Google DeepMind, based on Gemini research and technology, with a JAX library for inference and fine-tuning. | [Apache 2.0](#protocol-document-links) |
 
 #### Generative AI Models
 
@@ -107,9 +105,8 @@ Multimodal models are usually extended from large language models.
 
 | Project | Summary | License |
 | ------- | ------- | ------- |
-| [**stable-diffusion v1-5**](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5) | Stable Diffusion v1-5 is an image generation base model compatible with WebUI, ComfyUI, LoRA, and ControlNet workflows. | [CreativeML Open RAIL-M](#protocol-document-links) |
-| [**stable-diffusion-xl-base-1.0**](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0) | Stable Diffusion XL Base 1.0 is a high-resolution image generation base model compatible with common SDXL tooling and workflows. | [CreativeML Open RAIL++-M](#protocol-document-links) |
 | [**Qwen-Image-2.1**](https://huggingface.co/Qwen/Qwen-Image-2.1) | Alibaba's unified text-to-image generation and image editing model, with a 7B-parameter visual component built on 32 single-stream DiT layers, supporting text rendering, native RGBA transparent generation, and editing with up to 10 reference images, at resolutions up to 2752×1536. | [Qwen Research License](#protocol-document-links) |
+| [**MOSS-Image**](https://github.com/OpenMOSS/MOSS-Image) | OpenMOSS's open-weights text-to-image model family (Base and SFT variants), built on a 5B-parameter single-stream DiT backbone with a frozen Qwen3.5-9B text encoder in FLUX.2 latent space, supporting dense Chinese and English text rendering, prompts up to 4K tokens, and structured JSON/bounding-box layout control. | [Apache 2.0](#protocol-document-links) |
 
 ##### Video Generation
 
@@ -134,19 +131,13 @@ Multimodal models are usually extended from large language models.
 
 ### AI Tools
 
-#### Image Generation Tools
-
-| Project | Main Features | Summary | License |
-| ------- | ------------- | ------- | ------- |
-| [**stable-diffusion-webui**](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | Image Generation | Stable-diffusion-webui is an image generation web UI supporting plugins and extensions for video-related workflows. | [AGPL 3.0](#protocol-document-links) |
-
 #### Audio Processing
 
 ##### Audio Separation and Noise Reduction
 
 | Project | Main Features | Summary | License |
 | ------- | ------------- | ------- | ------- |
-| [**MSST-WebUI**](https://github.com/SUC-DriverOld/MSST-WebUI) | Audio Separation/Noise Reduction | An integrated audio processing project covering common separation and noise reduction capabilities. | [AGPL 3.0](#protocol-document-links) |
+| [**UVR6**](https://github.com/Anjok07/ultimatevocalremovergui) | Audio Separation/Noise Reduction | Ultimate Vocal Remover 6 (UVR6) is an open-source audio separation GUI/CLI application (a complete rewrite of UVR5; currently Windows and macOS, with Linux planned) supporting BS-Roformer, Mel-Band Roformer, SCNet, Bandit, DeFormer, SpatialFormer, Apollo, MDX-Net, VR, and Demucs models, with a built-in model download center, stem preview/mixing window, 14 built-in audio tools (such as Time Stretch, Change Pitch, Matchering, AutoMashup, Apollo Restore, and Denoise Recording), and CLI batch processing. (MIT applies to the UVR code only; third-party model weights carry their own licenses.) | [MIT](#protocol-document-links) |
 
 ##### Voice Conversion
 
@@ -158,7 +149,8 @@ Multimodal models are usually extended from large language models.
 
 | Project | Main Features | Summary | License |
 | ------- | ------------- | ------- | ------- |
-| [**Qwen3-TTS-12Hz-1.7B-Base**](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base) | Text-to-Speech | Alibaba's open-source text-to-speech model built on Qwen3-TTS-Tokenizer-12Hz with a discrete multi-codebook LM and a lightweight non-DiT architecture, supporting zero-shot voice cloning from 3 seconds of reference audio, streaming generation with first-packet latency as low as 97 ms, and ten languages: Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish, and Italian. | [Apache 2.0](#protocol-document-links) |
+| [**Fish Audio Drama 3**](https://huggingface.co/fishaudio/drama-3) | Text-to-Speech | Fish Audio's open-weights MoE text-to-speech model (~35B total / ~3B active parameters, FP8 MoE experts with the remaining weights in bf16) with a 10-codebook causal MTP audio decoder, supporting zero-shot voice cloning from reference audio and transcripts (including multiple references per voice), up to 16 speakers, and inline acting directions such as `[sighs]` and `[laughs]`. (Free commercial use under USD 500K annual revenue; self-serve hosted API/services for third parties require a separate license regardless of revenue.) | [Fish Audio Community License v1.0](#protocol-document-links) |
+| [**Ming-3.0-tts**](https://github.com/inclusionAI/Ming-3.0-tts) | Text-to-Speech | inclusionAI's open-source text-to-speech model family offering a 0.5B dense variant (Qwen2.5-0.5B backbone) and a tiny MoE variant (Ling V3 backbone, 7.9B total / ~1.3B active parameters), supporting zero-shot voice cloning, prompt-based Voice Design, 14 inline paralinguistic tags, explicit emotion/speed/pitch/volume control, seven languages (Chinese, English, German, Spanish, French, Korean, Japanese) plus Sichuanese and Cantonese dialects, and multi-speaker dialogue in the tiny variant. | [MIT](#protocol-document-links) |
 
 #### Coding Agents
 
@@ -192,6 +184,7 @@ Multimodal models are usually extended from large language models.
 
 | Project | Type | Summary | License |
 | ------- | ---- | ------- | ------- |
+| [**postgresql**](https://github.com/postgres/postgres) | SQL-DB | An open-source object-relational database management system implemented in C, offering strong SQL standards compliance, ACID transactions with MVCC, rich indexing and data types (including JSONB), streaming and logical replication, and a mature extension ecosystem. | [PostgreSQL License](#protocol-document-links) |
 | [**tidb**](https://github.com/pingcap/tidb) | New-SQL-DB | TiDB is a financial-grade distributed database compatible with the MySQL API, supporting both OLAP and OLTP. | [Apache 2.0](#protocol-document-links) |
 | [**oceanbase**](https://github.com/oceanbase/oceanbase) | New-SQL-DB | OceanBase Database is a distributed relational database developed by Ant Group, based on Paxos and a distributed architecture for HA and linear scaling. | [Mulan PubL v2](#protocol-document-links) |
 | [**qdrant**](https://github.com/qdrant/qdrant) | Vector-DB | Qdrant is a vector database written in Rust for distributed deployments. | [Apache 2.0](#protocol-document-links) |
@@ -351,14 +344,13 @@ Contributions, project suggestions, and pruning reports are welcome!
 | License | Original Link |
 | ------- | ------------- |
 | MIT | https://opensource.org/license/mit |
-| AGPL 3.0 | https://www.gnu.org/licenses/agpl-3.0.txt |
 | GPL 3.0 | https://www.gnu.org/licenses/gpl-3.0.txt |
 | Apache 2.0 | https://www.apache.org/licenses/LICENSE-2.0.txt |
 | BSD 3 | https://opensource.org/license/bsd-3-clause |
-| CreativeML Open RAIL-M | https://github.com/CompVis/stable-diffusion/blob/main/LICENSE |
-| CreativeML Open RAIL++-M | https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md |
+| PostgreSQL License | https://www.postgresql.org/about/licence/ |
 | OFL1.1 2007 | https://openfontlicense.org/documents/OFL.txt |
 | Mulan PubL v2 | https://license.coscl.org.cn/MulanPubL-2.0 |
 | Qwen Research License | https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE |
 | MiniMax H3 Community License | https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE |
+| Fish Audio Community License v1.0 | https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE |
 | LGPL 2.1+ / GPL 2.0+ | https://github.com/FFmpeg/FFmpeg/blob/master/LICENSE.md |
