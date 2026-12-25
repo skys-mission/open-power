@@ -1,5 +1,20 @@
 # Changelog
 
+## 20261226
+
+1. Added MOSS-Image (Apache 2.0) to the image generation section in both README.md and README_zh.md
+2. Replaced archived MSST-WebUI (AGPL 3.0) with UVR6 (MIT, code only) in the audio separation and noise reduction section, and removed the now-unused AGPL 3.0 row from license source links in both README.md and README_zh.md
+3. Removed Qwen3-TTS-12Hz-1.7B-Base from the text-to-speech section, added Fish Audio Drama 3 (Fish Audio Community License v1.0) and Ming-3.0-tts (MIT), and added Fish Audio Community License v1.0 to license source links in both README.md and README_zh.md
+4. Added PostgreSQL (PostgreSQL License) to the data storage and caching section and overview bullets, and added PostgreSQL License to license source links in both README.md and README_zh.md
+
+## 20261225
+
+1. Updated DeepSeek's multimodal status from experimental to available and refreshed its summary in both README.md and README_zh.md (reflecting native multimodal DeepSeek-V4.1-Flash, DeepSeek-V4-Pro, and dedicated multimodal/OCR lines)
+2. Removed Gemma from the large language models and multimodal models section and overview bullets in both README.md and README_zh.md
+3. Removed stable-diffusion v1-5 and stable-diffusion-xl-base-1.0 from the image generation section in both README.md and README_zh.md
+4. Removed stable-diffusion-webui and the now-empty Image Generation Tools / 图像生成工具 subsection, including its TOC entries, in both README.md and README_zh.md
+5. Removed now-unused CreativeML Open RAIL-M and CreativeML Open RAIL++-M rows from license source links in both README.md and README_zh.md
+
 ## 20260921
 
 1. Removed HunyuanImage-3.0 from image generation section
