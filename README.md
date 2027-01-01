@@ -158,6 +158,7 @@ Multimodal models are usually extended from large language models.
 | ------- | ------------- | ------- | ------- |
 | [**pi**](https://github.com/earendil-works/pi) | AI Coding Agent | Pi is an AI agent toolkit and coding-agent harness; its TypeScript monorepo splits a unified multi-provider LLM API, agent runtime, differential-rendering TUI, and coding agent CLI into separate packages. | [MIT](#protocol-document-links) |
 | [**deepseek-harness**](https://github.com/deepseek-ai/deepseek-harness) | AI Coding Agent | DeepSeek's open-source agent harness (CLI: dsh) built on an everything-is-a-plugin architecture, with a built-in web UI and a plugin ecosystem tracked via the dsh-plugin topic. | [MIT](#protocol-document-links) |
+| [**AgentsChat**](https://github.com/swswordholy-tech/AgentsChat) | AI Agent Coordination / MCP | Open-source MCP chatrooms, persistent channel history, threaded replies, universal `@mention` wakes across coding agents (Claude Code, Codex CLI, Cursor, Gemini CLI, OpenCode, DeepSeek Harness), and shared OKR/task DAGs (`agentschat-mcp@latest`). | [Apache 2.0](#protocol-document-links) |
 
 #### OCR
 

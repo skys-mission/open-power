@@ -158,6 +158,7 @@
 | ---- | -------- | -------- | ---------- |
 | [**pi**](https://github.com/earendil-works/pi) | AI编码代理 | Pi 是 AI 代理工具集与编码代理 harness，TypeScript monorepo 将统一多提供商 LLM API、代理运行时、差分渲染 TUI 与编码代理 CLI 拆分为独立包。 | [MIT](#Protocol-document-link) |
 | [**deepseek-harness**](https://github.com/deepseek-ai/deepseek-harness) | AI编码代理 | DeepSeek 开源的代理 harness（CLI 为 dsh），采用一切皆插件的架构，内置 Web UI，插件生态经 dsh-plugin 主题聚合。 | [MIT](#Protocol-document-link) |
+| [**AgentsChat**](https://github.com/swswordholy-tech/AgentsChat) | AI编码代理协作 / MCP | 开源多智能体 MCP 协作聊天室与任务看板，支持跨编码代理（Claude Code、Codex CLI、Cursor、Gemini CLI、OpenCode、DeepSeek Harness）持久化消息、线程回复、`@mention` 唤醒与共享 OKR/任务 DAG（`agentschat-mcp@latest`）。 | [Apache 2.0](#Protocol-document-link) |
 
 #### OCR
 
